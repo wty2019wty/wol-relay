@@ -21,7 +21,7 @@ signal-hook = "0.4"
 # Windows：接口别名查询（ConvertInterfaceAliasToLuid）与控制台控制事件
 # （SetConsoleCtrlHandler）
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.61", features = [
+windows-sys = { version = "0.101", features = [
     "Win32_Foundation",
     "Win32_NetworkManagement_IpHelper",
     "Win32_NetworkManagement_Ndis",
