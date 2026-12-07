@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add a Simplified Chinese translation of the README ([README.zh-CN.md](README.zh-CN.md))
+
+## [0.2.12] - 2026-12-07
+
+### Changed
+
+- Update the `alpine` Docker base image from 3.22 to 3.25
+- Update dependencies
+  - Update `windows-sys` from 0.61.2 to 0.101.0
+  - Update `env_logger` from 0.11.11 to 0.11.12
+  - Update `clap` from 4.6.7 to 4.6.10
+  - Update `anyhow` from 1.0.104 to 1.0.105
+
 ## [0.2.11] - 2026-11-11
 
 ### Added
@@ -266,7 +281,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Use logrus as logger ([8739a5b](https://github.com/danroc/wol-repeater/commit/8739a5b))
 - Remove `main` binary ([a9dc4e4](https://github.com/danroc/wol-repeater/commit/a9dc4e4))
 
-[Unreleased]: https://github.com/wty2019wty/wol-relay/compare/v0.2.11...HEAD
+[Unreleased]: https://github.com/wty2019wty/wol-relay/compare/v0.2.12...HEAD
+[0.2.12]: https://github.com/wty2019wty/wol-relay/compare/v0.2.11...v0.2.12
 [0.2.11]: https://github.com/wty2019wty/wol-relay/compare/v0.2.10...v0.2.11
 [0.2.10]: https://github.com/wty2019wty/wol-relay/compare/v0.2.0...v0.2.10
 [0.2.0]: https://github.com/wty2019wty/wol-relay/compare/v0.1.13...v0.2.0

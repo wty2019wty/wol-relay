@@ -1,5 +1,7 @@
 # Wake-on-LAN Relay
 
+English | [简体中文](README.zh-CN.md)
+
 Relay Wake-on-LAN (WOL) packets between multiple networks or interfaces. This is useful
 for environments where devices are on separate subnets and need to be woken up remotely.
 
@@ -9,7 +11,7 @@ for environments where devices are on separate subnets and need to be woken up r
 - Relays valid WOL packets to all other monitored networks
 - Skips the source network and de-duplicates overlapping broadcast targets to avoid
   relay loops and duplicate broadcasts
-- Preserves optional SecureOn password bytes when relaying
+- Preserves optional SecureOn passwords (4- or 6-byte suffix) when relaying
 - Lightweight and easy to deploy (single binary or Docker image)
 - Runs on Linux and Windows (x86_64 and ARM64)
 - Multi-arch container images (linux/amd64 and linux/arm64)
@@ -44,7 +46,7 @@ Published image tags:
 | `latest` | latest `v*` release tag |
 | `edge` | latest `main` branch build |
 | `develop` | latest `dev` branch build |
-| `0.2.11`, `0.2`, `0` | release tags |
+| `0.2.12`, `0.2`, `0` | release tags |
 
 The container listens on UDP port 9, which is a privileged port. The image therefore
 runs as root by default. To run it as a non-root user, grant `CAP_NET_BIND_SERVICE`
@@ -72,11 +74,13 @@ case-insensitive. Sending broadcast packets may require elevated privileges.
 
 The relay can also be configured with flags or environment variables (flags win):
 
-| Flag                 | Environment variable   | Default | Description                                                             |
+| Flag / Argument      | Environment variable   | Default | Description                                                             |
 | -------------------- | ---------------------- | ------- | ----------------------------------------------------------------------- |
+| `<TARGETS>...`       | `WOL_RELAY_TARGETS`    |         | Required. Networks or interfaces to relay between, as interface names or CIDR notation (comma-separated when set via the environment variable) |
 | `-l`, `--log-level`  | `WOL_RELAY_LOG_LEVEL`  | `info`  | Log level: `debug`, `info`, `warn`, `error`                             |
 | `-F`, `--log-format` | `WOL_RELAY_LOG_FORMAT` | `auto`  | Log format: `auto` (text on a terminal, JSON otherwise), `json`, `text` |
-| `--version`          |                        |         | Print the version and exit                                              |
+| `-h`, `--help`       |                        |         | Print help and exit                                                     |
+| `-V`, `--version`    |                        |         | Print the version and exit                                              |
 
 Targets can also be set via `WOL_RELAY_TARGETS` (comma-separated), e.g. in Docker
 Compose:
@@ -90,9 +94,11 @@ services:
       WOL_RELAY_TARGETS: eno1,eno2
 ```
 
-Logs are structured and written to stdout: one JSON object per line with `time`,
-`level`, `message` and event fields such as `source_ip`, `target_network`, `target_mac`
-and `packet_size`. `RUST_LOG` overrides the configured level.
+Logs are written to stdout in one of two formats. Text (the `auto` default on a
+terminal) is `[time LEVEL] message key=value ...`; JSON (used when stdout is not a
+terminal) is one object per line with `time`, `level`, `message` and event fields such
+as `source_ip`, `target_network`, `target_mac` and `packet_size`. `RUST_LOG` overrides
+the configured level.
 
 ### CIDR Targets
 
@@ -113,6 +119,9 @@ sudo ./wol-relay eno1 eno2 10.0.0.0/24 172.16.0.10/32
 ## Limitations
 
 - Only IPv4 and UDP port 9 are supported.
+- Only standard magic packets are relayed: a 6-byte `FF` header followed by the target
+  MAC repeated 16 times (102 bytes), optionally followed by a 4- or 6-byte SecureOn
+  password. Anything else is dropped and logged as a parse failure.
 - Packets sent by the relay host itself are ignored to prevent relay loops. A WOL
   sender running on the same host is therefore not relayed by this process.
 - Multiple relays connected in a ring can still create loops; avoid circular relay
