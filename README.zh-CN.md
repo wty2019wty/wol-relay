@@ -1,5 +1,7 @@
 # Wake-on-LAN 中继
 
+forked from [danroc/wol-relay](https://github.com/danroc/wol-relay)
+
 [English](README.md) | 简体中文
 
 在多个网络或网卡之间中继网络唤醒（Wake-on-LAN，WOL）数据包。适用于目标设备位于

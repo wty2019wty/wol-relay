@@ -1,5 +1,7 @@
 # Wake-on-LAN Relay
 
+forked from [danroc/wol-relay](https://github.com/danroc/wol-relay)
+
 English | [简体中文](README.zh-CN.md)
 
 Relay Wake-on-LAN (WOL) packets between multiple networks or interfaces. This is useful
